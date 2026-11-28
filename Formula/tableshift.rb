@@ -1,15 +1,22 @@
 class Tableshift < Formula
   desc "Fast, minimal PostgreSQL client for macOS"
   homepage "https://github.com/Chavic12/tableshift"
-  url "https://github.com/Chavic12/tableshift/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "ef07bc14cb088b646df33e01a68c74069d2fd12e98220249578ca152d109be56"
+  version "0.2.0"
   license "MIT"
 
-  depends_on "rust" => :build
+  on_arm do
+    url "https://github.com/Chavic12/tableshift/releases/download/v0.2.0/tableshift-0.2.0-aarch64-apple-darwin.tar.gz"
+    sha256 "7de4b69a6a69c488e24c75fb152edb56caed58c2b4fc8ff4aa90216dbdb406ee"
+  end
+  on_intel do
+    url "https://github.com/Chavic12/tableshift/releases/download/v0.2.0/tableshift-0.2.0-x86_64-apple-darwin.tar.gz"
+    sha256 "1460ec7baf4080fea15891949fc255e25da91dc3ca0850f0449aeda666e0db5e"
+  end
+
   depends_on :macos
 
   def install
-    system "cargo", "install", *std_cargo_args
+    bin.install "tableshift"
   end
 
   test do
